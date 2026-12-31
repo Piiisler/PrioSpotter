@@ -14,6 +14,8 @@ SOURCES = (TASKS, NOTICES, REPAIRS, UPDATES, OPENINGS, LIGHTS, CALENDARS, PARCEL
 # Settings of the house.
 CONF_TASKS = "task_lists"
 CONF_SYSTEM = "system"
+CONF_AHEAD = "days_ahead"
+CONF_SKIP = "skip"
 CONF_CALENDARS = "calendars"
 CONF_EVE = "calendars_eve"
 CONF_PARCELS = "parcel_sensors"
@@ -36,6 +38,8 @@ CONF_FOR = "for_minutes"
 CONF_LEVEL = "level"
 IS, IS_NOT, ABOVE, BELOW, MISSING = "is", "is_not", "above", "below", "missing"
 TESTS = (IS, IS_NOT, ABOVE, BELOW, MISSING)
+
+DAYS_AHEAD = 7
 
 TICK = timedelta(minutes=1)
 FETCH = timedelta(minutes=5)

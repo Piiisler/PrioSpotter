@@ -13,8 +13,8 @@ from homeassistant.util import dt as dt_util
 
 from . import engine as e
 from .const import (
-    CALENDARS, CONF_COLD, CONF_ENTITY, CONF_EVE, CONF_FOR, CONF_LEVEL, CONF_LIGHTS, CONF_MINUTES,
-    CONF_OPENINGS, CONF_PARCELS, CONF_SYSTEM, CONF_TEST, CONF_VALUE, LIGHTS, NOTICES, OPENINGS,
+    CALENDARS, CONF_AHEAD, CONF_COLD, CONF_ENTITY, CONF_EVE, CONF_FOR, CONF_LEVEL, CONF_LIGHTS, CONF_MINUTES,
+    CONF_OPENINGS, CONF_PARCELS, CONF_SKIP, CONF_SYSTEM, CONF_TEST, CONF_VALUE, DAYS_AHEAD, LIGHTS, NOTICES, OPENINGS,
     PARCELS, REPAIRS, RULE, RULES, TASKS, UPDATES,
 )
 from .engine import Item
@@ -30,12 +30,14 @@ SPEED = {"km/h": 1, "m/s": 3.6, "mph": 1.609, "kn": 1.852, "ft/s": 1.097}
 # Rain gets in through these, a gate or a lock does not mind.
 WET = ("window", "door", "opening")
 # Notifications that somebody has to look at.
+# What somebody else has written can be left out by its title.
+SKIPPABLE = (TASKS, NOTICES, REPAIRS)
 URGENT = ("invalid_config", "http-login")
 
 
 def name_of(state: State) -> str:
-    """The name without the dividers some people use."""
-    return " ".join(state.name.replace(" | ", " ").split())
+    """The name as somebody would say it."""
+    return e.shorten(state.name)
 
 
 def is_open(state: State) -> bool | None:
@@ -47,11 +49,11 @@ def is_open(state: State) -> bool | None:
 
 def tasks(m: Manager, now: datetime) -> list[Item]:
     """To-do lists, message boxes included."""
-    found = []
+    found, last = [], now.date() + timedelta(days=m.data.get(CONF_AHEAD, DAYS_AHEAD))
     for entity, rows in m.tasks.items():
         for row in rows:
             title, body = str(row.get("summary") or ""), str(row.get("description") or "")
-            level, due, more = e.read_level(title, body), None, e.readable(body)
+            level, due, whole, more = e.read_level(title, body), None, False, e.readable(body)
             if raw := row.get("due"):
                 moment, whole = _moment(raw)
                 due = moment.timestamp()
@@ -59,11 +61,15 @@ def tasks(m: Manager, now: datetime) -> list[Item]:
                     level = min(e.TODAY if level is None else level, e.TODAY)
                     late = moment.date() < now.date()
                     note = m.text("overdue", date=f"{moment:%d.%m.}") if late else m.text("due") if whole else m.text("due_time", time=f"{moment:%H:%M}")
-                    more = f"{note}. {more}" if more else note
+                elif level is None and moment.date() > last:
+                    continue
+                else:
+                    note = m.text("due_on", date=f"{moment:%d.%m.}")
+                more = f"{note}. {more}" if more else note
             uid = str(row.get("uid") or title)
             found.append(
                 Item(f"{TASKS}:{entity}:{uid}", TASKS, e.INFO if level is None else level, e.plain(title), more[:400],
-                     due=due, marks=frozenset({title}), entity=entity, origin=("todo", entity, uid))
+                     due=due, whole=whole, marks=frozenset({title}), entity=entity, origin=("todo", entity, uid))
             )
     return found
 
@@ -110,24 +116,28 @@ def openings(m: Manager, now: datetime) -> list[Item]:
         since = m.since(f"open:{entity}", is_open(state) if state else None, state)
         if state is None or since is None:
             continue
-        lock, reasons, marks, level = entity.startswith("lock."), [], {f"open:{since:.0f}"}, e.TODAY
+        lock, reasons, brief, marks, level = entity.startswith("lock."), [], [], {f"open:{since:.0f}"}, e.TODAY
         if m.away:
             reasons.append(m.text("away"))
+            brief.append(m.text("away_brief"))
             marks.add("away")
             level = e.WARNING
         if state.attributes.get("device_class") in WET and not lock:
             for mark in ("storm", "rain"):
                 if m.weather.get(mark):
                     reasons.append(m.weather[mark])
+                    brief.append(m.weather[mark])
                     marks.add(mark)
                     level = e.WARNING
             outside, opened = m.outside, dt_util.as_local(dt_util.utc_from_timestamp(since))
             if not reasons and outside is not None and outside < m.data.get(CONF_COLD, 12) and now.timestamp() - since >= m.data.get(CONF_MINUTES, 30) * 60:
                 reasons.append(m.text("cold", time=f"{opened:%H:%M}", temp=round(outside)))
+                brief.append(f"{round(outside)} °C")
         if reasons:
+            title = m.text("unlocked" if lock else "open", name=name_of(state))
             found.append(
-                Item(f"{OPENINGS}:{entity}", OPENINGS, level, m.text("unlocked" if lock else "open", name=name_of(state)), " · ".join(reasons),
-                     since, marks=frozenset(marks), entity=entity)
+                Item(f"{OPENINGS}:{entity}", OPENINGS, level, title, " · ".join(reasons),
+                     since, brief=f"{title} · {brief[-1]}", marks=frozenset(marks), entity=entity)
             )
     return found
 
@@ -161,7 +171,8 @@ def calendars(m: Manager, now: datetime) -> list[Item]:
             label = "tomorrow_day" if whole and tomorrow else "tomorrow" if tomorrow else "day" if whole or day < now.date() else "today"
             found.append(
                 Item(f"{CALENDARS}:{entity}:{row['start']}:{title}", CALENDARS, e.TODAY if soon or put_out else e.INFO,
-                     m.text(label, title=title, time=f"{start:%H:%M}"), str(row.get("location") or ""), due=start.timestamp(), entity=entity)
+                     m.text(label, title=title, time=f"{start:%H:%M}"), str(row.get("location") or ""), due=max(start, dt_util.start_of_local_day(now)).timestamp(), whole=True,
+                     brief=title if whole or day < now.date() else f"{start:%H:%M} {title}", entity=entity)
             )
     return found
 
@@ -176,7 +187,7 @@ def parcels(m: Manager, now: datetime) -> list[Item]:
         except ValueError, OverflowError:
             continue
         if state and count > 0:
-            found.append(Item(f"{PARCELS}:{entity}", PARCELS, e.INFO, f"{name_of(state)}: {count}", since=state.last_changed.timestamp(),
+            found.append(Item(f"{PARCELS}:{entity}", PARCELS, e.INFO, f"{e.shorten(state.name.rsplit(' | ', 1)[-1])}: {count}", since=state.last_changed.timestamp(),
                               marks=frozenset(str(x) for x in range(1, min(count, 99) + 1)), entity=entity))
     return found
 
@@ -209,7 +220,8 @@ def collect(m: Manager, now: datetime) -> list[Item]:
     for key, read in ((NOTICES, notices), (REPAIRS, repairs), (UPDATES, updates)):
         if key in system:
             found += read(m, now)
-    return e.order(found)
+    skip = m.data.get(CONF_SKIP, [])
+    return e.order(i for i in found if i.source not in SKIPPABLE or not e.skipped(i.title, skip))
 
 
 def read_weather(m: Manager, state: State | None, forecast: list[dict[str, Any]], now: datetime) -> dict[str, str]:

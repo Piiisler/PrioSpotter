@@ -46,11 +46,11 @@ async def test_window_only_when_it_matters(hass, freezer, house):
     await later(hass, freezer, hours=3)
     assert lines(entry) == []
     hass.states.async_set("person.anna", "not_home"); await later(hass, freezer, seconds=5)
-    assert lines(entry) == ["🟠 Bad Fenster offen · Niemand zu Hause"]
+    assert lines(entry) == ["🟠 Bad Fenster offen · niemand da"]
     hass.states.async_set("person.anna", "home"); hass.states.async_set(SKY, "pouring", {"temperature": 20}); await later(hass, freezer, seconds=5)
     assert lines(entry) == ["🟠 Bad Fenster offen · Es regnet"]
     hass.states.async_set(SKY, "sunny", {"temperature": 4}); await later(hass, freezer, seconds=5)
-    assert lines(entry) == ["🟡 Bad Fenster offen · Seit 11:00 offen, draußen 4 °C"]
+    assert lines(entry) == ["🟡 Bad Fenster offen · 4 °C"] and entry.runtime_data.items[0].text == "Seit 11:00 offen, draußen 4 °C"
     hass.states.async_set(W, "off", {"device_class": "window"}); await later(hass, freezer, seconds=5)
     assert lines(entry) == []
 
@@ -86,7 +86,7 @@ async def test_ticked_window_comes_back_with_rain_or_when_reopened(hass, freezer
     assert await hass.config_entries.async_reload(entry.entry_id); await hass.async_block_till_done(wait_background_tasks=True)
     assert lines(entry) == []
     hass.states.async_set(SKY, "rainy", {"temperature": 20}); await later(hass, freezer, seconds=5)
-    assert lines(entry) == ["🟠 F offen · Niemand zu Hause · Es regnet"]
+    assert lines(entry) == ["🟠 F offen · Es regnet"] and entry.runtime_data.items[0].text == "Niemand zu Hause · Es regnet"
     await entry.runtime_data.async_done(key(entry), f"openings:{W}")
     assert lines(entry) == []
     hass.states.async_set(W, "off", attrs); await later(hass, freezer, seconds=5); hass.states.async_set(W, "on", attrs); await later(hass, freezer, seconds=5)
@@ -99,7 +99,7 @@ async def test_gate_lock_and_lights_when_away(hass, freezer, house):
     hass.states.async_set("light.a", "on", {"friendly_name": "Decke"}); hass.states.async_set(SKY, "pouring", {"temperature": 1}); await later(hass, freezer, hours=1)
     assert lines(entry) == []
     hass.states.async_set("person.anna", "not_home"); await later(hass, freezer, seconds=5)
-    assert lines(entry) == ["🟠 Garagentor offen · Niemand zu Hause", "🟠 Haustür nicht abgeschlossen · Niemand zu Hause", "🟡 Licht an: Decke"]
+    assert lines(entry) == ["🟠 Garagentor offen · niemand da", "🟠 Haustür nicht abgeschlossen · niemand da", "🟡 Licht an: Decke"]
     hass.states.async_set("light.b", "on", {"friendly_name": "Couch"}); await later(hass, freezer, seconds=5)
     assert lines(entry)[2] == "🟡 2 Lichter an" and entry.runtime_data.items[2].text == "Couch, Decke"
 
@@ -131,6 +131,24 @@ async def test_tasks(hass, freezer):
     # A list that is gone for a moment does not empty ours.
     hass.states.async_set("todo.haus", "unavailable"); await later(hass, freezer, minutes=6)
     assert len(lines(entry)) == 4
+
+
+async def test_tasks_ahead_and_left_out(hass):
+    hass.states.async_set("todo.haus", "5", {"supported_features": 4})
+    rows = [("1", "In einer Woche", "2031-01-27"), ("2", "In acht Tagen", "2031-01-28"), ("3", "🔴 Wichtig genug", "2031-05-01"), ("4", "⚠️ 🪟 Fenster offen", None), ("5", "Dachfenster offen", None), ("6", "Backup fertig", None)]
+    await answers(hass, "todo", "get_items", {"todo.haus": {"items": [{"uid": u, "summary": t, **({"due": d} if d else {})} for u, t, d in rows]}})
+    entry = await load(hass, {"task_lists": ["todo.haus"], "skip": ["fenster offen", "Backup*"]})
+    assert lines(entry) == ["🔴 Wichtig genug", "🔵 In einer Woche", "🔵 Dachfenster offen"]
+    assert entry.runtime_data.items[1].text == "Fällig am 27.01."
+
+
+async def test_names_are_short(hass, freezer):
+    names = {"binary_sensor.k": "Wohnbereich | Küche | Öffnungssensor | Fenster", "lock.t": "Eingang | Schloss | Wohnungstür"}
+    for x, n in names.items():
+        hass.states.async_set(x, "on" if x[0] == "b" else "unlocked", {"device_class": "window", "friendly_name": n})
+    hass.states.async_set("sensor.p", "2", {"friendly_name": "Haus | Pakete | Amazon Eingehende Pakete"}); hass.states.async_set("person.anna", "not_home")
+    entry = await load(hass, {"opening_entities": list(names), "parcel_sensors": ["sensor.p"]})
+    assert [i.title for i in entry.runtime_data.items] == ["Eingang Wohnungstür nicht abgeschlossen", "Wohnbereich Küche Fenster offen", "Amazon Eingehende Pakete: 2"]
 
 
 async def test_read_only_list_is_hidden_instead(hass):
@@ -179,9 +197,12 @@ async def test_calendars(hass, freezer):
     }
     await answers(hass, "calendar", "get_events", box)
     entry = await load(hass, {"calendars": ["calendar.a"], "calendars_eve": ["calendar.muell"]})
-    assert lines(entry) == ["🟡 12:00 Zahnarzt", "🔵 Heute: Geburtstag", "🔵 18:00 Sport", "🔵 Morgen: Biomüll", "🔵 Morgen 09:00 Büro"]
+    assert lines(entry) == ["🟡 12:00 Zahnarzt", "🔵 Geburtstag", "🔵 18:00 Sport", "🔵 Biomüll", "🔵 09:00 Büro"]
+    assert [i.title for i in entry.runtime_data.items] == ["12:00 Zahnarzt", "Heute: Geburtstag", "18:00 Sport", "Morgen: Biomüll", "Morgen 09:00 Büro"]
+    box2 = await hass.services.async_call("todo", "get_items", {"entity_id": "todo.anna_info"}, blocking=True, return_response=True) if hass.services.has_service("todo", "get_items") else None
+    assert [x["due"] for x in box2["todo.anna_info"]["items"]] == ["2031-01-20", "2031-01-20", "2031-01-21", "2031-01-21"], "the widget turns a date into today and tomorrow"
     await later(hass, freezer, hours=7)
-    assert lines(entry) == ["🟡 18:00 Sport", "🟡 Morgen: Biomüll", "🔵 Heute: Geburtstag", "🔵 Morgen 09:00 Büro"]
+    assert lines(entry) == ["🟡 18:00 Sport", "🟡 Biomüll", "🔵 Geburtstag", "🔵 09:00 Büro"]
 
 
 async def test_parcels_and_rules(hass, freezer):

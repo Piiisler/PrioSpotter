@@ -15,9 +15,9 @@ from homeassistant.helpers.selector import (
 )
 
 from .const import (
-    ABOVE, BELOW, CONF_CALENDARS, CONF_COLD, CONF_ENTITY, CONF_EVE, CONF_FOR, CONF_LEVEL, CONF_LIGHTS,
-    CONF_MINUTES, CONF_NOTIFY, CONF_OPENINGS, CONF_PARCELS, CONF_SOURCES, CONF_SYSTEM, CONF_TASKS,
-    CONF_TEMP, CONF_TEST, CONF_VALUE, CONF_WATCH, CONF_WEATHER, DOMAIN, LIST, MISSING, NOTICES,
+    ABOVE, BELOW, CONF_AHEAD, CONF_CALENDARS, CONF_COLD, CONF_ENTITY, CONF_EVE, CONF_FOR, CONF_LEVEL, CONF_LIGHTS,
+    CONF_MINUTES, CONF_NOTIFY, CONF_OPENINGS, CONF_PARCELS, CONF_SKIP, CONF_SOURCES, CONF_SYSTEM, CONF_TASKS,
+    CONF_TEMP, CONF_TEST, CONF_VALUE, CONF_WATCH, CONF_WEATHER, DAYS_AHEAD, DOMAIN, LIST, MISSING, NOTICES,
     REPAIRS, RULE, SOURCES, TESTS, UPDATES,
 )
 from .engine import LEVELS
@@ -42,10 +42,12 @@ def _watch(hass: HomeAssistant) -> vol.Schema:
     return vol.Schema(
         {
             vol.Optional(CONF_TASKS): _entities({"domain": "todo"}, without=own_lists(hass)),
+            vol.Required(CONF_AHEAD, default=DAYS_AHEAD): _number("d", 0, 365),
             vol.Optional(CONF_CALENDARS): _entities({"domain": "calendar"}),
             vol.Optional(CONF_EVE): _entities({"domain": "calendar"}),
             vol.Optional(CONF_PARCELS): _entities({"domain": "sensor"}),
             vol.Optional(CONF_SYSTEM): _select(SYSTEM, CONF_SYSTEM, True),
+            vol.Optional(CONF_SKIP): TextSelector({"multiple": True}),
         }
     )
 

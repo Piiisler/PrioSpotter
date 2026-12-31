@@ -1,10 +1,13 @@
 """Two to-do lists per person, because the widget of the app shows exactly one list."""
 
+from datetime import date, datetime
+
 from homeassistant.components.todo import TodoItem, TodoItemStatus, TodoListEntity, TodoListEntityFeature
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
+from .engine import Item
 from .entity import PrioSpotterEntity
 from .manager import Manager, PrioSpotterConfigEntry, refuse
 
@@ -15,6 +18,14 @@ async def async_setup_entry(
     """Add both lists of everybody."""
     for key in entry.runtime_data.lists:
         async_add_entities([Lines(entry.runtime_data, key, True), Lines(entry.runtime_data, key, False)], config_subentry_id=key)
+
+
+def when(item: Item) -> date | datetime | None:
+    """A date without a time of day stays one."""
+    if not item.due:
+        return None
+    moment = dt_util.utc_from_timestamp(item.due)
+    return dt_util.as_local(moment).date() if item.whole else moment
 
 
 class Lines(PrioSpotterEntity, TodoListEntity):
@@ -29,7 +40,7 @@ class Lines(PrioSpotterEntity, TodoListEntity):
 
     def _items(self) -> list[TodoItem]:
         return [
-            TodoItem(i.line, i.uid, TodoItemStatus.NEEDS_ACTION, dt_util.utc_from_timestamp(i.due) if i.due else None, i.text or None)
+            TodoItem(i.line, i.uid, TodoItemStatus.NEEDS_ACTION, when(i), i.text or None)
             for i in self._read(self.list_id)
         ]
 

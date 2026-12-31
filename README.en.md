@@ -30,11 +30,14 @@ PrioSpotter is an integration for Home Assistant. It gathers tasks, messages, op
 
 Restart Home Assistant afterwards. You need Home Assistant 2026.11 or newer. Then **Settings › Devices & services › Add integration › PrioSpotter**, three short steps. Add the card **PrioSpotter** to a dashboard (`type: custom:priospotter-card`).
 
+Tasks with a date appear 7 days before, you can change that. If something is told twice, for example every open window and your own summary message, enter its title under **Leave out these entries**.
+
 ## Widget
 
 ![Widget](docs/bilder/widget.png)
 
 - **Home Assistant app:** add the to-do list widget and choose the list **Important**. You can tick off entries right there. For the lock screen use the **Details** widget with the sensor **Most important entry**.
+  - **The list is missing?** The app remembers its lists and does not know new ones yet. In the app open **Settings › Widgets › Create widget › Add item**, pull the list down until it has reloaded, and go back without saving.
 - **Own widget:** install [Scriptable](https://scriptable.app), paste [this script](docs/widget/PrioSpotter.js) and run it once. It asks for the address and a long-lived access token of Home Assistant and shows important things and infos together.
 
 > [!IMPORTANT]

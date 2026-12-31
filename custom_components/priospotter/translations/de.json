@@ -9,14 +9,18 @@
           "calendars": "Kalender",
           "calendars_eve": "Kalender, die am Vorabend wichtig sind",
           "parcel_sensors": "Paket-Sensoren",
-          "system": "Aus Home Assistant selbst"
+          "system": "Aus Home Assistant selbst",
+          "days_ahead": "Aufgaben mit Datum zeigen ab",
+          "skip": "Diese Einträge weglassen"
         },
         "data_description": {
           "task_lists": "Auch ein Postfach für Meldungen geht. Abgehakt wird direkt in der Liste, aus der der Eintrag kommt.",
           "calendars": "Termine von heute und morgen.",
           "calendars_eve": "Zum Beispiel die Müllabfuhr: ab 17 Uhr am Tag davor steht sie oben.",
           "parcel_sensors": "Sensoren, die Pakete zählen. Bei 0 erscheint nichts.",
-          "system": "Updates stehen als eine Zeile ganz unten."
+          "system": "Updates stehen als eine Zeile ganz unten.",
+          "days_ahead": "So viele Tage vorher. Aufgaben ohne Datum stehen immer in der Liste.",
+          "skip": "Der genaue Titel, zum Beispiel einer Sammelmeldung. Ein Stern steht für beliebigen Text: „Backup*“. Gilt für Aufgaben, Benachrichtigungen und Reparaturen. An der Quelle ändert sich nichts."
         }
       },
       "house": {
@@ -72,14 +76,18 @@
           "calendars": "Kalender",
           "calendars_eve": "Kalender, die am Vorabend wichtig sind",
           "parcel_sensors": "Paket-Sensoren",
-          "system": "Aus Home Assistant selbst"
+          "system": "Aus Home Assistant selbst",
+          "days_ahead": "Aufgaben mit Datum zeigen ab",
+          "skip": "Diese Einträge weglassen"
         },
         "data_description": {
           "task_lists": "Auch ein Postfach für Meldungen geht. Abgehakt wird direkt in der Liste, aus der der Eintrag kommt.",
           "calendars": "Termine von heute und morgen.",
           "calendars_eve": "Zum Beispiel die Müllabfuhr: ab 17 Uhr am Tag davor steht sie oben.",
           "parcel_sensors": "Sensoren, die Pakete zählen. Bei 0 erscheint nichts.",
-          "system": "Updates stehen als eine Zeile ganz unten."
+          "system": "Updates stehen als eine Zeile ganz unten.",
+          "days_ahead": "So viele Tage vorher. Aufgaben ohne Datum stehen immer in der Liste.",
+          "skip": "Der genaue Titel, zum Beispiel einer Sammelmeldung. Ein Stern steht für beliebigen Text: „Backup*“. Gilt für Aufgaben, Benachrichtigungen und Reparaturen. An der Quelle ändert sich nichts."
         }
       },
       "house": {

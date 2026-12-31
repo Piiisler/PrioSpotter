@@ -27,7 +27,7 @@ PrioSpotter ist eine Integration für Home Assistant. Sie sammelt Aufgaben, Meld
 
 | Quelle | Was erscheint |
 |---|---|
-| Aufgabenlisten | Offene Einträge. Heute fällige und überfällige stehen oben |
+| Aufgabenlisten | Offene Einträge, mit Datum ab 7 Tage vorher (einstellbar). Heute fällige und überfällige stehen oben |
 | Home Assistant | Benachrichtigungen (Glocke), Reparaturen und Updates |
 | Fenster, Türen, Tore, Schlösser, Licht | Siehe oben |
 | Kalender | Heute und morgen, ab zwei Stunden vorher oben. Müllabfuhr auf Wunsch schon am Vorabend |
@@ -50,6 +50,8 @@ Oder von Hand: **Einstellungen › Marketplace › Über Link hinzufügen**, `Pi
 
 Danach im Dashboard die Karte **PrioSpotter** hinzufügen (`type: custom:priospotter-card`). Über das Zahnrad änderst du alles, über **Liste hinzufügen** und **Eigene Regel hinzufügen** kommt mehr dazu.
 
+**Etwas steht doppelt in der Liste?** Zum Beispiel jedes offene Fenster einzeln und dazu deine eigene Sammelmeldung. Trage deren Titel unter **Diese Einträge weglassen** ein. An der Quelle ändert sich nichts.
+
 ## Widget
 
 ![Widget](docs/bilder/widget.png)
@@ -65,6 +67,8 @@ Es gibt zwei Wege, beide gehen gleichzeitig:
 ### Mit der App Home Assistant
 
 Lege auf dem Home-Bildschirm das **To-do-Widget** an und wähle die Liste **Wichtig** deiner Person. Wer mag, legt ein zweites mit **Info** daneben. Für den Sperrbildschirm nimmst du das Widget **Details** mit dem Sensor **Wichtigster Eintrag**.
+
+**Die Liste fehlt in der Auswahl?** Die App merkt sich die Listen und kennt neue noch nicht. Öffne in der App **Einstellungen › Widgets › Widget erstellen › Objekt hinzufügen**, zieh die Liste nach unten, bis sie neu geladen ist, und geh ohne zu speichern zurück.
 
 Hast du bei der Einrichtung dein Handy ausgewählt, bittet PrioSpotter es bei Änderungen, die Widgets neu zu laden. Wann das passiert, entscheidet iOS.
 

@@ -1,6 +1,6 @@
 import pytest
 
-from custom_components.priospotter.engine import Hidden, Item, compare, order, plain, read_level, readable
+from custom_components.priospotter.engine import Hidden, Item, compare, cut, order, plain, read_level, readable, shorten
 
 
 def item(uid="a", level=3, **k):
@@ -23,6 +23,11 @@ def test_level(title, text, level):
 def test_words():
     assert plain("⚡ Laden gestartet") == "Laden gestartet" and plain("„Zitat“") == "„Zitat“" and plain("🎉") == "🎉" and plain("3 Eier") == "3 Eier"
     assert readable("**Tür** offen\nseit 5 Uhr\n⚙ id=x;s=info") == "Tür offen seit 5 Uhr" and readable("prio=alarm\nHallo") == "Hallo"
+
+
+def test_short():
+    assert shorten("Sensor") == "Sensor" and shorten("Bad | Öffnungssensor | Fenster") == "Bad Fenster"
+    assert cut("kurz", 10) == "kurz" and cut("ein langer Satz", 10) == "ein …" and readable("Offen\n\n— 31.12. · Warnung") == "Offen"
 
 
 def test_hidden_until_something_new():

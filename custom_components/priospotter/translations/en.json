@@ -9,14 +9,18 @@
           "calendars": "Calendars",
           "calendars_eve": "Calendars that matter the evening before",
           "parcel_sensors": "Parcel sensors",
-          "system": "From Home Assistant itself"
+          "system": "From Home Assistant itself",
+          "days_ahead": "Show tasks with a date from",
+          "skip": "Leave out these entries"
         },
         "data_description": {
           "task_lists": "A message box works, too. Entries are completed in the list they come from.",
           "calendars": "Events of today and tomorrow.",
           "calendars_eve": "Waste collection, for example: it moves up at 5 pm the day before.",
           "parcel_sensors": "Sensors that count parcels. Nothing shows up at 0.",
-          "system": "Updates are one line at the very end."
+          "system": "Updates are one line at the very end.",
+          "days_ahead": "This many days before. Tasks without a date are always in the list.",
+          "skip": "The exact title, for example of a summary message. A star stands for any text: “Backup*”. Applies to tasks, notifications and repairs. Nothing changes at the source."
         }
       },
       "house": {
@@ -72,14 +76,18 @@
           "calendars": "Calendars",
           "calendars_eve": "Calendars that matter the evening before",
           "parcel_sensors": "Parcel sensors",
-          "system": "From Home Assistant itself"
+          "system": "From Home Assistant itself",
+          "days_ahead": "Show tasks with a date from",
+          "skip": "Leave out these entries"
         },
         "data_description": {
           "task_lists": "A message box works, too. Entries are completed in the list they come from.",
           "calendars": "Events of today and tomorrow.",
           "calendars_eve": "Waste collection, for example: it moves up at 5 pm the day before.",
           "parcel_sensors": "Sensors that count parcels. Nothing shows up at 0.",
-          "system": "Updates are one line at the very end."
+          "system": "Updates are one line at the very end.",
+          "days_ahead": "This many days before. Tasks without a date are always in the list.",
+          "skip": "The exact title, for example of a summary message. A star stands for any text: “Backup*”. Applies to tasks, notifications and repairs. Nothing changes at the source."
         }
       },
       "house": {

@@ -36,7 +36,7 @@ async def test_cogwheel_empties_fields(hass):
     options = hass.config_entries.options
     r = await options.async_init(entry.entry_id); r = await options.async_configure(r["flow_id"], {"next_step_id": "watch"})
     r = await options.async_configure(r["flow_id"], {"task_lists": ["todo.haus"]}); await hass.async_block_till_done(wait_background_tasks=True)
-    assert r["type"] == "create_entry" and dict(entry.data) == {"task_lists": ["todo.haus"], "cold_below": 8, "open_minutes": 30}
+    assert r["type"] == "create_entry" and dict(entry.data) == {"task_lists": ["todo.haus"], "days_ahead": 7, "cold_below": 8, "open_minutes": 30}
 
 
 async def test_more_lists_and_rules(hass):

@@ -6,7 +6,7 @@ from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .engine import LEVELS, Item
+from .engine import LEVELS, Item, cut
 from .entity import PrioSpotterEntity
 from .manager import PrioSpotterConfigEntry
 
@@ -45,7 +45,7 @@ class Overview(PrioSpotterEntity, SensorEntity):
         """The first lines, for widgets that draw themselves."""
         m = self.manager
         return {
-            half: [{k: v for k, v in row(i).items() if k in ("level", "title", "text")} | {"text": i.text[:120]} for i in read(self.list_id)[:12]]
+            half: [{k: v for k, v in row(i).items() if k in ("level", "title", "text")} | {"text": cut(i.text, 120)} for i in read(self.list_id)[:12]]
             for half, read in (("important", m.important), ("info", m.infos))
         }
 
