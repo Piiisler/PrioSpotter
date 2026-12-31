@@ -1,7 +1,7 @@
 {
   "domain": "priospotter",
   "name": "PrioSpotter",
-  "categories": ["notifications"],
+  "categories": ["productivity_information.calendars_todos"],
   "codeowners": ["@Piiisler"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "persistent_notification", "repairs", "todo", "websocket_api"],
