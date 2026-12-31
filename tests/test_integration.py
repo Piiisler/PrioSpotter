@@ -143,12 +143,12 @@ async def test_tasks_ahead_and_left_out(hass):
 
 
 async def test_names_are_short(hass, freezer):
-    names = {"binary_sensor.k": "Wohnbereich | Küche | Öffnungssensor | Fenster", "lock.t": "Eingang | Schloss | Wohnungstür"}
+    names = {"binary_sensor.k": "Erdgeschoss | Küche | Öffnungssensor | Fenster", "lock.t": "Diele | Schloss | Haustür"}
     for x, n in names.items():
         hass.states.async_set(x, "on" if x[0] == "b" else "unlocked", {"device_class": "window", "friendly_name": n})
-    hass.states.async_set("sensor.p", "2", {"friendly_name": "Haus | Pakete | Amazon Eingehende Pakete"}); hass.states.async_set("person.anna", "not_home")
+    hass.states.async_set("sensor.p", "2", {"friendly_name": "Post | Unterwegs"}); hass.states.async_set("person.anna", "not_home")
     entry = await load(hass, {"opening_entities": list(names), "parcel_sensors": ["sensor.p"]})
-    assert [i.title for i in entry.runtime_data.items] == ["Eingang Wohnungstür nicht abgeschlossen", "Wohnbereich Küche Fenster offen", "Amazon Eingehende Pakete: 2"]
+    assert [i.title for i in entry.runtime_data.items] == ["Diele Haustür nicht abgeschlossen", "Erdgeschoss Küche Fenster offen", "Unterwegs: 2"]
 
 
 async def test_read_only_list_is_hidden_instead(hass):

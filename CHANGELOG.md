@@ -14,7 +14,7 @@ Kürzer und übersichtlicher, vor allem im Widget der App Home Assistant.
 
 ### Verbessert
 
-- Kurze Namen: „Bad Fenster offen · 4 °C“ statt „Bad Öffnungssensor Fenster offen · Seit 12:28 offen, draußen 4 °C“
+- Kurze Namen: „Küche Fenster offen · 2 °C“ statt „Küche Öffnungssensor Fenster offen · Seit 09:15 offen, draußen 2 °C“
 - Termine und Aufgaben zeigen im Widget „Heute“ und „Morgen“ statt „In 18 Stunden“
 - Lange Texte enden nicht mehr mitten im Wort
 - Anleitung: Was tun, wenn die Liste in der App nicht zur Auswahl steht
