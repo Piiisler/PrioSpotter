@@ -1,0 +1,308 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Was soll in die Liste?",
+        "description": "Vorausgewählt ist, was meistens passt. Alles lässt sich später über das Zahnrad ändern.",
+        "data": {
+          "task_lists": "Aufgabenlisten",
+          "calendars": "Kalender",
+          "calendars_eve": "Kalender, die am Vorabend wichtig sind",
+          "parcel_sensors": "Paket-Sensoren",
+          "system": "Aus Home Assistant selbst"
+        },
+        "data_description": {
+          "task_lists": "Auch ein Postfach für Meldungen geht. Abgehakt wird direkt in der Liste, aus der der Eintrag kommt.",
+          "calendars": "Termine von heute und morgen.",
+          "calendars_eve": "Zum Beispiel die Müllabfuhr: ab 17 Uhr am Tag davor steht sie oben.",
+          "parcel_sensors": "Sensoren, die Pakete zählen. Bei 0 erscheint nichts.",
+          "system": "Updates stehen als eine Zeile ganz unten."
+        }
+      },
+      "house": {
+        "title": "Fenster, Licht und Wetter",
+        "description": "Ein offenes Fenster erscheint nur, wenn es zählt: Niemand ist zu Hause, Regen oder Sturm kommt, oder es ist kalt und schon länger offen. Licht erscheint, wenn alle weg sind.",
+        "data": {
+          "opening_entities": "Fenster, Türen, Tore und Schlösser",
+          "light_entities": "Lichter",
+          "weather_entity": "Wetter",
+          "temperature_entity": "Außentemperatur",
+          "cold_below": "Kalt ist es unter",
+          "open_minutes": "Lange offen heißt"
+        },
+        "data_description": {
+          "opening_entities": "Zimmertüren und Tore, die offen stehen dürfen, einfach weglassen.",
+          "light_entities": "Gruppen weglassen, sonst zählen Lampen doppelt.",
+          "weather_entity": "Für Regen und Sturm in den nächsten drei Stunden.",
+          "temperature_entity": "Ohne Sensor gilt die Temperatur vom Wetter."
+        }
+      },
+      "person": {
+        "title": "Für wen ist die Liste?",
+        "description": "Jede Person bekommt eine eigene Liste und wählt selbst, was sie sieht. Weitere Listen fügst du später hinzu.",
+        "data": {
+          "name": "Name",
+          "sources": "Was erscheint in dieser Liste?",
+          "notify": "Handy mit dem Widget",
+          "watch": "Auch die Apple Watch aktualisieren"
+        },
+        "data_description": {
+          "notify": "PrioSpotter bittet dieses Handy, seine Widgets neu zu laden, wenn sich etwas ändert. Es kommt keine sichtbare Nachricht."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "PrioSpotter ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Was möchtest du ändern?",
+        "menu_options": {
+          "watch": "Was soll in die Liste?",
+          "house": "Fenster, Licht und Wetter"
+        }
+      },
+      "watch": {
+        "title": "Was soll in die Liste?",
+        "description": "Vorausgewählt ist, was meistens passt. Alles lässt sich später über das Zahnrad ändern.",
+        "data": {
+          "task_lists": "Aufgabenlisten",
+          "calendars": "Kalender",
+          "calendars_eve": "Kalender, die am Vorabend wichtig sind",
+          "parcel_sensors": "Paket-Sensoren",
+          "system": "Aus Home Assistant selbst"
+        },
+        "data_description": {
+          "task_lists": "Auch ein Postfach für Meldungen geht. Abgehakt wird direkt in der Liste, aus der der Eintrag kommt.",
+          "calendars": "Termine von heute und morgen.",
+          "calendars_eve": "Zum Beispiel die Müllabfuhr: ab 17 Uhr am Tag davor steht sie oben.",
+          "parcel_sensors": "Sensoren, die Pakete zählen. Bei 0 erscheint nichts.",
+          "system": "Updates stehen als eine Zeile ganz unten."
+        }
+      },
+      "house": {
+        "title": "Fenster, Licht und Wetter",
+        "description": "Ein offenes Fenster erscheint nur, wenn es zählt: Niemand ist zu Hause, Regen oder Sturm kommt, oder es ist kalt und schon länger offen. Licht erscheint, wenn alle weg sind.",
+        "data": {
+          "opening_entities": "Fenster, Türen, Tore und Schlösser",
+          "light_entities": "Lichter",
+          "weather_entity": "Wetter",
+          "temperature_entity": "Außentemperatur",
+          "cold_below": "Kalt ist es unter",
+          "open_minutes": "Lange offen heißt"
+        },
+        "data_description": {
+          "opening_entities": "Zimmertüren und Tore, die offen stehen dürfen, einfach weglassen.",
+          "light_entities": "Gruppen weglassen, sonst zählen Lampen doppelt.",
+          "weather_entity": "Für Regen und Sturm in den nächsten drei Stunden.",
+          "temperature_entity": "Ohne Sensor gilt die Temperatur vom Wetter."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "list": {
+      "entry_type": "Liste",
+      "initiate_flow": {
+        "user": "Liste für eine Person hinzufügen",
+        "reconfigure": "Liste ändern"
+      },
+      "step": {
+        "user": {
+          "title": "Liste für eine Person hinzufügen",
+          "description": "Jede Person bekommt eine eigene Liste und wählt selbst, was sie sieht. Weitere Listen fügst du später hinzu.",
+          "data": {
+            "name": "Name",
+            "sources": "Was erscheint in dieser Liste?",
+            "notify": "Handy mit dem Widget",
+            "watch": "Auch die Apple Watch aktualisieren"
+          },
+          "data_description": {
+            "notify": "PrioSpotter bittet dieses Handy, seine Widgets neu zu laden, wenn sich etwas ändert. Es kommt keine sichtbare Nachricht."
+          }
+        },
+        "reconfigure": {
+          "title": "Liste ändern",
+          "description": "Jede Person bekommt eine eigene Liste und wählt selbst, was sie sieht. Weitere Listen fügst du später hinzu.",
+          "data": {
+            "name": "Name",
+            "sources": "Was erscheint in dieser Liste?",
+            "notify": "Handy mit dem Widget",
+            "watch": "Auch die Apple Watch aktualisieren"
+          },
+          "data_description": {
+            "notify": "PrioSpotter bittet dieses Handy, seine Widgets neu zu laden, wenn sich etwas ändert. Es kommt keine sichtbare Nachricht."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Gespeichert."
+      }
+    },
+    "rule": {
+      "entry_type": "Eigene Regel",
+      "initiate_flow": {
+        "user": "Eigene Regel hinzufügen",
+        "reconfigure": "Regel ändern"
+      },
+      "step": {
+        "user": {
+          "title": "Eigene Regel hinzufügen",
+          "description": "Nimm alles auf, was dir wichtig ist, zum Beispiel „Tank unter 20 %“.",
+          "data": {
+            "name": "Was soll in der Liste stehen?",
+            "entity_id": "Gerät oder Sensor",
+            "test": "Bedingung",
+            "value": "Wert",
+            "for_minutes": "Erst nach",
+            "level": "Wie wichtig?"
+          },
+          "data_description": {
+            "name": "Zum Beispiel „Gas bestellen“. Mit {state} fügst du den aktuellen Wert ein.",
+            "value": "Bei „ist“ und „ist nicht“ sind mehrere Werte mit Komma möglich. Es zählt der Zustand, wie ihn die Entwicklerwerkzeuge zeigen, zum Beispiel „on“."
+          }
+        },
+        "reconfigure": {
+          "title": "Regel ändern",
+          "description": "Nimm alles auf, was dir wichtig ist, zum Beispiel „Tank unter 20 %“.",
+          "data": {
+            "name": "Was soll in der Liste stehen?",
+            "entity_id": "Gerät oder Sensor",
+            "test": "Bedingung",
+            "value": "Wert",
+            "for_minutes": "Erst nach",
+            "level": "Wie wichtig?"
+          },
+          "data_description": {
+            "name": "Zum Beispiel „Gas bestellen“. Mit {state} fügst du den aktuellen Wert ein.",
+            "value": "Bei „ist“ und „ist nicht“ sind mehrere Werte mit Komma möglich. Es zählt der Zustand, wie ihn die Entwicklerwerkzeuge zeigen, zum Beispiel „on“."
+          }
+        }
+      },
+      "error": {
+        "value_needed": "Für diese Bedingung fehlt noch ein Wert.",
+        "number_needed": "Hier wird eine Zahl gebraucht."
+      },
+      "abort": {
+        "reconfigure_successful": "Gespeichert."
+      }
+    }
+  },
+  "selector": {
+    "system": {
+      "options": {
+        "notices": "Benachrichtigungen (Glocke)",
+        "repairs": "Reparaturen",
+        "updates": "Updates"
+      }
+    },
+    "sources": {
+      "options": {
+        "tasks": "Aufgaben und Meldungen",
+        "notices": "Benachrichtigungen (Glocke)",
+        "repairs": "Reparaturen",
+        "updates": "Updates",
+        "openings": "Fenster, Türen und Schlösser",
+        "lights": "Licht",
+        "calendars": "Termine",
+        "parcels": "Pakete",
+        "rules": "Eigene Regeln"
+      }
+    },
+    "test": {
+      "options": {
+        "is": "ist",
+        "is_not": "ist nicht",
+        "above": "ist größer als",
+        "below": "ist kleiner als",
+        "missing": "ist nicht erreichbar"
+      }
+    },
+    "level": {
+      "options": {
+        "alarm": "Alarm",
+        "warning": "Warnung",
+        "today": "Heute erledigen",
+        "info": "Info"
+      }
+    }
+  },
+  "entity": {
+    "todo": {
+      "important": {
+        "name": "Wichtig"
+      },
+      "info": {
+        "name": "Info"
+      }
+    },
+    "sensor": {
+      "overview": {
+        "name": "Überblick"
+      },
+      "top": {
+        "name": "Wichtigster Eintrag"
+      },
+      "count": {
+        "name": "Anzahl wichtig"
+      }
+    }
+  },
+  "services": {
+    "done": {
+      "name": "Erledigen",
+      "description": "Hakt einen Eintrag ab. Aufgaben und Benachrichtigungen werden an ihrem Ursprung erledigt, alles andere bleibt weg, bis sich etwas ändert.",
+      "fields": {
+        "list": {
+          "name": "Liste",
+          "description": "Eine der beiden Listen der Person."
+        },
+        "uid": {
+          "name": "Eintrag",
+          "description": "Die Kennung (uid) des Eintrags."
+        }
+      }
+    },
+    "snooze": {
+      "name": "Später erinnern",
+      "description": "Blendet einen Eintrag für eine Weile aus. Kommt etwas Neues dazu, erscheint er früher.",
+      "fields": {
+        "list": {
+          "name": "Liste",
+          "description": "Eine der beiden Listen der Person."
+        },
+        "uid": {
+          "name": "Eintrag",
+          "description": "Die Kennung (uid) des Eintrags."
+        },
+        "hours": {
+          "name": "Stunden",
+          "description": "Ohne Angabe eine Stunde."
+        },
+        "until": {
+          "name": "Bis",
+          "description": "Statt der Stunden ein fester Zeitpunkt."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_list": {
+      "message": "Diese Liste gibt es nicht."
+    },
+    "gone": {
+      "message": "Dieser Eintrag ist schon weg."
+    },
+    "past": {
+      "message": "Der Zeitpunkt liegt in der Vergangenheit."
+    },
+    "only_done": {
+      "message": "Einträge lassen sich hier nur abhaken."
+    },
+    "not_loaded": {
+      "message": "PrioSpotter läuft gerade nicht."
+    }
+  }
+}

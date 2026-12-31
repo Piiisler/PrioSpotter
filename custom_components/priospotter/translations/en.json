@@ -1,0 +1,308 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "What belongs into the list?",
+        "description": "What usually fits is already selected. You can change everything later with the cogwheel.",
+        "data": {
+          "task_lists": "To-do lists",
+          "calendars": "Calendars",
+          "calendars_eve": "Calendars that matter the evening before",
+          "parcel_sensors": "Parcel sensors",
+          "system": "From Home Assistant itself"
+        },
+        "data_description": {
+          "task_lists": "A message box works, too. Entries are completed in the list they come from.",
+          "calendars": "Events of today and tomorrow.",
+          "calendars_eve": "Waste collection, for example: it moves up at 5 pm the day before.",
+          "parcel_sensors": "Sensors that count parcels. Nothing shows up at 0.",
+          "system": "Updates are one line at the very end."
+        }
+      },
+      "house": {
+        "title": "Windows, lights and weather",
+        "description": "An open window only shows up when it matters: nobody is at home, rain or a storm is coming, or it is cold and has been open for a while. Lights show up when everybody is gone.",
+        "data": {
+          "opening_entities": "Windows, doors, gates and locks",
+          "light_entities": "Lights",
+          "weather_entity": "Weather",
+          "temperature_entity": "Outdoor temperature",
+          "cold_below": "Cold means below",
+          "open_minutes": "Open for long means"
+        },
+        "data_description": {
+          "opening_entities": "Leave out room doors and gates that may stay open.",
+          "light_entities": "Leave out groups, otherwise lamps count twice.",
+          "weather_entity": "For rain and storm within the next three hours.",
+          "temperature_entity": "Without a sensor the temperature of the weather counts."
+        }
+      },
+      "person": {
+        "title": "Whose list is it?",
+        "description": "Each person gets a list and chooses what to see. You can add more lists later.",
+        "data": {
+          "name": "Name",
+          "sources": "What shows up in this list?",
+          "notify": "Phone with the widget",
+          "watch": "Update the Apple Watch, too"
+        },
+        "data_description": {
+          "notify": "PrioSpotter asks this phone to reload its widgets when something changes. No visible message arrives."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "PrioSpotter is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "What do you want to change?",
+        "menu_options": {
+          "watch": "What belongs into the list?",
+          "house": "Windows, lights and weather"
+        }
+      },
+      "watch": {
+        "title": "What belongs into the list?",
+        "description": "What usually fits is already selected. You can change everything later with the cogwheel.",
+        "data": {
+          "task_lists": "To-do lists",
+          "calendars": "Calendars",
+          "calendars_eve": "Calendars that matter the evening before",
+          "parcel_sensors": "Parcel sensors",
+          "system": "From Home Assistant itself"
+        },
+        "data_description": {
+          "task_lists": "A message box works, too. Entries are completed in the list they come from.",
+          "calendars": "Events of today and tomorrow.",
+          "calendars_eve": "Waste collection, for example: it moves up at 5 pm the day before.",
+          "parcel_sensors": "Sensors that count parcels. Nothing shows up at 0.",
+          "system": "Updates are one line at the very end."
+        }
+      },
+      "house": {
+        "title": "Windows, lights and weather",
+        "description": "An open window only shows up when it matters: nobody is at home, rain or a storm is coming, or it is cold and has been open for a while. Lights show up when everybody is gone.",
+        "data": {
+          "opening_entities": "Windows, doors, gates and locks",
+          "light_entities": "Lights",
+          "weather_entity": "Weather",
+          "temperature_entity": "Outdoor temperature",
+          "cold_below": "Cold means below",
+          "open_minutes": "Open for long means"
+        },
+        "data_description": {
+          "opening_entities": "Leave out room doors and gates that may stay open.",
+          "light_entities": "Leave out groups, otherwise lamps count twice.",
+          "weather_entity": "For rain and storm within the next three hours.",
+          "temperature_entity": "Without a sensor the temperature of the weather counts."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "list": {
+      "entry_type": "List",
+      "initiate_flow": {
+        "user": "Add a list for a person",
+        "reconfigure": "Change list"
+      },
+      "step": {
+        "user": {
+          "title": "Add a list for a person",
+          "description": "Each person gets a list and chooses what to see. You can add more lists later.",
+          "data": {
+            "name": "Name",
+            "sources": "What shows up in this list?",
+            "notify": "Phone with the widget",
+            "watch": "Update the Apple Watch, too"
+          },
+          "data_description": {
+            "notify": "PrioSpotter asks this phone to reload its widgets when something changes. No visible message arrives."
+          }
+        },
+        "reconfigure": {
+          "title": "Change list",
+          "description": "Each person gets a list and chooses what to see. You can add more lists later.",
+          "data": {
+            "name": "Name",
+            "sources": "What shows up in this list?",
+            "notify": "Phone with the widget",
+            "watch": "Update the Apple Watch, too"
+          },
+          "data_description": {
+            "notify": "PrioSpotter asks this phone to reload its widgets when something changes. No visible message arrives."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "rule": {
+      "entry_type": "Own rule",
+      "initiate_flow": {
+        "user": "Add an own rule",
+        "reconfigure": "Change rule"
+      },
+      "step": {
+        "user": {
+          "title": "Add an own rule",
+          "description": "Add whatever matters to you, for example “tank below 20 %”.",
+          "data": {
+            "name": "What should the list say?",
+            "entity_id": "Device or sensor",
+            "test": "Condition",
+            "value": "Value",
+            "for_minutes": "Only after",
+            "level": "How important?"
+          },
+          "data_description": {
+            "name": "For example “Order gas”. {state} inserts the current value.",
+            "value": "“is” and “is not” take several values separated by commas. What counts is the state as the developer tools show it, for example “on”."
+          }
+        },
+        "reconfigure": {
+          "title": "Change rule",
+          "description": "Add whatever matters to you, for example “tank below 20 %”.",
+          "data": {
+            "name": "What should the list say?",
+            "entity_id": "Device or sensor",
+            "test": "Condition",
+            "value": "Value",
+            "for_minutes": "Only after",
+            "level": "How important?"
+          },
+          "data_description": {
+            "name": "For example “Order gas”. {state} inserts the current value.",
+            "value": "“is” and “is not” take several values separated by commas. What counts is the state as the developer tools show it, for example “on”."
+          }
+        }
+      },
+      "error": {
+        "value_needed": "This condition needs a value.",
+        "number_needed": "A number is needed here."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "selector": {
+    "system": {
+      "options": {
+        "notices": "Notifications (bell)",
+        "repairs": "Repairs",
+        "updates": "Updates"
+      }
+    },
+    "sources": {
+      "options": {
+        "tasks": "Tasks and messages",
+        "notices": "Notifications (bell)",
+        "repairs": "Repairs",
+        "updates": "Updates",
+        "openings": "Windows, doors and locks",
+        "lights": "Lights",
+        "calendars": "Events",
+        "parcels": "Parcels",
+        "rules": "Own rules"
+      }
+    },
+    "test": {
+      "options": {
+        "is": "is",
+        "is_not": "is not",
+        "above": "is above",
+        "below": "is below",
+        "missing": "is unavailable"
+      }
+    },
+    "level": {
+      "options": {
+        "alarm": "Alarm",
+        "warning": "Warning",
+        "today": "Do it today",
+        "info": "Info"
+      }
+    }
+  },
+  "entity": {
+    "todo": {
+      "important": {
+        "name": "Important"
+      },
+      "info": {
+        "name": "Info"
+      }
+    },
+    "sensor": {
+      "overview": {
+        "name": "Overview"
+      },
+      "top": {
+        "name": "Most important entry"
+      },
+      "count": {
+        "name": "Important entries"
+      }
+    }
+  },
+  "services": {
+    "done": {
+      "name": "Complete",
+      "description": "Ticks off an entry. Tasks and notifications are completed at their origin, everything else stays away until something changes.",
+      "fields": {
+        "list": {
+          "name": "List",
+          "description": "One of the two lists of the person."
+        },
+        "uid": {
+          "name": "Entry",
+          "description": "The uid of the entry."
+        }
+      }
+    },
+    "snooze": {
+      "name": "Remind me later",
+      "description": "Hides an entry for a while. It comes back earlier if something new happens.",
+      "fields": {
+        "list": {
+          "name": "List",
+          "description": "One of the two lists of the person."
+        },
+        "uid": {
+          "name": "Entry",
+          "description": "The uid of the entry."
+        },
+        "hours": {
+          "name": "Hours",
+          "description": "One hour if left empty."
+        },
+        "until": {
+          "name": "Until",
+          "description": "A fixed moment instead of the hours."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_list": {
+      "message": "This list does not exist."
+    },
+    "gone": {
+      "message": "This entry is already gone."
+    },
+    "past": {
+      "message": "That moment is in the past."
+    },
+    "only_done": {
+      "message": "Entries can only be ticked off here."
+    },
+    "not_loaded": {
+      "message": "PrioSpotter is not running."
+    }
+  }
+}

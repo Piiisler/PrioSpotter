@@ -1,0 +1,15 @@
+name: 💡 Wunsch / Feature request
+description: Eine Idee für PrioSpotter / An idea for PrioSpotter
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hier ist alles öffentlich, also bitte keine Namen, Adressen oder Passwörter. Deutsch oder Englisch, beides ist gut.
+
+        Everything here is public, so please leave out names, addresses and passwords. German or English, both are fine.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Was wünschst du dir, und wofür? / What would you like, and what for?
+    validations: {required: true}

@@ -1,0 +1,37 @@
+name: 🐞 Fehler / Bug
+description: Etwas funktioniert nicht / Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hier ist alles öffentlich, also bitte keine Namen, Adressen oder Passwörter. Deutsch oder Englisch, beides ist gut.
+
+        Everything here is public, so please leave out names, addresses and passwords. German or English, both are fine.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was passiert, und was hast du erwartet? / What happens, and what did you expect?
+      description: Ein Bild hilft, einfach hier hineinziehen. / A screenshot helps, just drop it here.
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Version von PrioSpotter / Version of PrioSpotter
+      description: Einstellungen › Marketplace / Settings › Marketplace
+      placeholder: "1.2.3"
+    validations: {required: true}
+  - type: input
+    id: homeassistant
+    attributes:
+      label: Version von Home Assistant / Version of Home Assistant
+      description: Einstellungen › Über / Settings › About
+      placeholder: "2026.12.4"
+    validations: {required: true}
+  - type: textarea
+    id: more
+    attributes:
+      label: Diagnose oder Protokoll / Diagnostics or log
+      description: |
+        Freiwillig, hilft aber sehr. Einstellungen › Geräte & Dienste › PrioSpotter › drei Punkte › Diagnose herunterladen
+        Optional, but it helps a lot. Settings › Devices & services › PrioSpotter › three dots › Download diagnostics
